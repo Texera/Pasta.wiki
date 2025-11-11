@@ -1,7 +1,7 @@
 Texera is an open-source system that supports collaborative data science at scale using Web-based workflows. This page includes instructions on how to install the system as a developer and do a simple workflow.
 
 ## Prerequisites
-We assume you went through [Guide for Texera Developers](https://github.com/Texera/texera/wiki/Guide-for-Developers). And Texera is up-and-running on your laptop.
+We assume you went through [Guide for Setting Up Texera Dev Environment](https://github.com/Texera/Pasta/wiki/Guide-for-Setting-Up-Texera-Dev-Environment). And Texera is up-and-running on your laptop.
 
 ## Access Texera through Browser
 Enter Texera's URL on your browser to access Texera.
