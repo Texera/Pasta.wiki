@@ -93,7 +93,7 @@ Do the following changes to the configuration files:
     }
 ```
 
-- Edit `common/config/src/main/resources/udf.conf` to use the correct python executable path(can be obtained by command `which python` or `where python`):
+- It is recommended that you create a Python virtual environment for Texera (e.g., using venv or conda). Once you have done that, edit `common/config/src/main/resources/udf.conf` to use the correct python executable path.:
 ```diff
 python {
 -   path = 
