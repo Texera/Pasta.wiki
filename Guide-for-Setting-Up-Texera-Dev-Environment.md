@@ -209,6 +209,7 @@ pip install -r amber/requirements.txt -r amber/operator-requirements.txt
 <summary>
 
 ## 2. Launch Frontend
+</summary>
 
 Before you start, make sure the backend services are all running.
 
@@ -230,6 +231,12 @@ Ignore those warnings (warnings are usually marked in yellow color or start with
 
 Every time you save the changes to the frontend code, the browser will automatically refresh to show the latest UI.
 
+</details>
+
+
+<details>
+
+<summary>
 
 ## 3. Misc (Troubleshooting)
 
