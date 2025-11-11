@@ -71,11 +71,11 @@ ng version
 
 </summary>
 
-### Clone and Configure Texera
+### Clone and Configure Texera (Pasta)
 
-In the terminal, clone the Texera repo:
+In the terminal, clone the Pasta repo:
 ```console
-git clone git@github.com:Texera/texera.git
+git clone https://github.com/Texera/Pasta
 ```
 
 Do the following changes to the configuration files:
