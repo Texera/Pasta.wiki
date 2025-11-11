@@ -93,7 +93,17 @@ Do the following changes to the configuration files:
     }
 ```
 
-- It is recommended that you create a Python virtual environment for Texera (e.g., using venv or conda). Once you have done that, edit `common/config/src/main/resources/udf.conf` to use the correct python executable path.:
+### Enable Python-based Operators
+
+Python UDF is required for Pasta experiments. Install python dependencies by executing the following:
+```console
+cd texera
+pip install -r amber/requirements.txt -r amber/operator-requirements.txt
+```
+
+If your default python executable does not work with these requirements, try creating a Python virtual environment for Texera (e.g., using venv or conda).
+
+After you have installed these requirements, edit `common/config/src/main/resources/udf.conf` to use the correct python executable path you have installed.:
 ```diff
 python {
 -   path = 
@@ -192,14 +202,6 @@ For `ComputingUnitMaster`, the following prompt indicates that it is successfull
 ```
 ---------Now we have 1 node in the cluster---------
 ``` 
-
-### Enable Python-based Operators
-
-Texera has lots of Python-based operators like visualizations, and UDF operators. Python UDF is required for Pasta experiments. Install python dependencies by executing the following:
-```console
-cd texera
-pip install -r amber/requirements.txt -r amber/operator-requirements.txt
-```
 
 </details>
 
