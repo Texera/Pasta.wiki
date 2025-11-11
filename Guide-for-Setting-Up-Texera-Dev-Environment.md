@@ -195,7 +195,7 @@ For `ComputingUnitMaster`, the following prompt indicates that it is successfull
 
 ### Enable Python-based Operators
 
-Texera has lots of Python-based operators like visualizations, and UDF operators. To enable them, install python dependencies by executing, you also need to install R in your system:
+Texera has lots of Python-based operators like visualizations, and UDF operators. Python UDF is required for Pasta experiments. Install python dependencies by executing the following:
 ```console
 cd texera
 pip install -r amber/requirements.txt -r amber/operator-requirements.txt
