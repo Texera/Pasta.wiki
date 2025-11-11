@@ -198,7 +198,7 @@ For `ComputingUnitMaster`, the following prompt indicates that it is successfull
 Texera has lots of Python-based operators like visualizations, and UDF operators. To enable them, install python dependencies by executing, you also need to install R in your system:
 ```console
 cd texera
-pip install -r amber/requirements.txt -r amber/operator-requirements.txt -r amber/r-requirements.txt
+pip install -r amber/requirements.txt -r amber/operator-requirements.txt
 ```
 
 </details>
@@ -232,33 +232,6 @@ Ignore those warnings (warnings are usually marked in yellow color or start with
 
 Every time you save the changes to the frontend code, the browser will automatically refresh to show the latest UI.
 
-### Launch Frontend in the production environment
-
-Run the following command
-```
-yarn run build
-```
-This command will optimize the frontend code to make it run faster. This step will take a while. After that, start the backend engine in IntelliJ and use your browser to access `http://localhost:8080`.
-
-
-</details>
-
-
-<details>
-<summary>
-
-## 3. Email Notification (Optional)
-</summary>
-
-1. Set `smtp` in `config/src/main/resources/user-system.conf`. You need an App password if the account has 2FA.
-2. Log in to Texera with an admin account.
-3. Open the Gmail dashboard under the admin tab.
-5. Send a test email.
-
-</details>
-
-<details>
-<summary>
 
 ## 4. Misc
 
@@ -275,14 +248,6 @@ Note: Jooq creates DAO for simple operations if the requested SQL query is compl
 ### Disable password login
 Edit `config/src/main/resources/gui.conf`, change `local-login` to `false`.
 
-### Enforce invite only
-Edit `config/src/main/resources/user-system.conf`, change `invite-only` to `true`.
-
-### Backend endpoints Role Annotation
-There are two types of permissions for the backend endpoints:
-1. @RolesAllowed(Array("Role"))
-2. @PermitAll
-Please don't leave the permission setting blank. If the permission is missing for an endpoint, it will be @PermitAll by default.
 
 ### **Windows: enable long paths**
 
