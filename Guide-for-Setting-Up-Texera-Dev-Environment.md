@@ -154,21 +154,21 @@ Before you import the project, you need to have "Scala", and "SBT Executor" plug
 <img width="479" alt="Screenshot 2024-12-02 at 5 59 34 PM" src="https://github.com/user-attachments/assets/415f2130-e885-499e-8f16-44ea48942406">
 
 
-1. In Intellij, open `File -> New -> Project From Existing Source`, then choose the `texera` folder.
+1. In Intellij, open `File -> New -> Project From Existing Source`, then choose the `Pasta` folder.
 2. In the next window, select `Import Project from external model`, then select `sbt`. 
 3. In the next window, make sure `Project JDK` is set. Click OK. 
-4. IntelliJ should import and build this Scala project. In the terminal under `texera`, run:
+4. IntelliJ should import and build this Scala project. In the terminal under `Pasta`, run:
 ```
 sbt clean protocGenerate
 ```
-This will generate proto-specified codes. And the IntelliJ indexing should start. Wait until the indexing and importing is completed. And on the right, you can open the sbt tab and check the loaded `texera` project and couple of sub projects: 
+This will generate proto-specified codes. And the IntelliJ indexing should start. Wait until the indexing and importing is completed. And on the right, you can open the sbt tab and check the loaded `Pasta` project and couple of sub projects: 
 
 <img width="616" height="859" alt="image" src="https://github.com/user-attachments/assets/4e916543-a991-4e64-aa4f-b7775eb6b106" />
 
 5. When IntelliJ prompts "Scalafmt configuration detected in this project" in the bottom right corner, select "Enable".
 If you missed the IntelliJ prompt, you can check the `Event Log` on the bottom right
 
-6. In addition to the microservices, you need to run the `JooqCodeGenerator` located at `common/dao/src/main/scala/edu/uci/ics/texera/dao/JooqCodeGenerator.scala` before starting the microservices for the first time, or each time you make changes to the database.
+6. In addition to the microservices, you need to run the `JooqCodeGenerator` located at `common/dao/src/main/scala/org/apache/dao/JooqCodeGenerator.scala` before starting the microservices for the first time, or each time you make changes to the database.
 
 ### Run the backend micro services in IntelliJ
 The easiest way to run backend services is in IntelliJ. 
@@ -176,13 +176,13 @@ Currently we have couple of micro services for different purposes. If one micros
 
 | **Component**                    | **File Path**                                                                                                              | **Purpose / Functionality**                                                                                                      |
 | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| **ConfigService**                | `config-service/src/main/`<br>`scala/edu/uci/ics/texera/`<br>`service/ConfigService.scala`                                 | Hosts the system configurations to allow the frontend to retrieve configuration data.                                            |
-| **TexeraWebApplication**         | `amber/src/main/`<br>`scala/edu/uci/ics/texera/`<br>`web/TexeraWebApplication.scala`                                       | Provides user login, community resource read/write operations, and loads metadata for available operators.                       |
-| **FileService**                  | `file-service/src/main/`<br>`scala/edu/uci/ics/texera/`<br>`service/FileService.scala`                                     | Provides dataset-related endpoints including dataset management, access control, and read/write operations across datasets.      |
-| **WorkflowCompilingService**     | `workflow-compiling-service/src/main/`<br>`scala/edu/uci/ics/texera/`<br>`service/WorkflowCompilingService.scala`          | Propagates schema and checks for static errors during workflow construction.                                                     |
-| **ComputingUnitMaster**          | `amber/src/main/`<br>`scala/edu/uci/ics/texera/`<br>`web/ComputingUnitMaster.scala`                                        | Manages workflow execution and acts as the master node of the computing cluster.<br>**Must start before `ComputingUnitWorker`.** |
-| **ComputingUnitWorker**          | `amber/src/main/`<br>`scala/edu/uci/ics/texera/`<br>`web/ComputingUnitWorker.scala`                                        | A worker node in the computing cluster (not a web server).                                                                       |
-| **ComputingUnitManagingService** | `computing-unit-managing-service/src/main/`<br>`scala/edu/uci/ics/texera/`<br>`service/ComputingUnitManagingService.scala` | Manages the lifecycle of different types of computing units and their connections to users’ frontends.                           |
+| **ConfigService**                | `config-service/src/main/`<br>`scala/org/apache/texera/`<br>`service/ConfigService.scala`                                 | Hosts the system configurations to allow the frontend to retrieve configuration data.                                            |
+| **TexeraWebApplication**         | `amber/src/main/`<br>`scala/org/apache/texera/`<br>`web/TexeraWebApplication.scala`                                       | Provides user login, community resource read/write operations, and loads metadata for available operators.                       |
+| **FileService**                  | `file-service/src/main/`<br>`scala/org/apache/texera/`<br>`service/FileService.scala`                                     | Provides dataset-related endpoints including dataset management, access control, and read/write operations across datasets.      |
+| **WorkflowCompilingService**     | `workflow-compiling-service/src/main/`<br>`scala/org/apache/texera/`<br>`service/WorkflowCompilingService.scala`          | Propagates schema and checks for static errors during workflow construction.                                                     |
+| **ComputingUnitMaster**          | `amber/src/main/`<br>`scala/org/apache/texera/`<br>`web/ComputingUnitMaster.scala`                                        | Manages workflow execution and acts as the master node of the computing cluster.<br>**Must start before `ComputingUnitWorker`.** |
+| **ComputingUnitWorker**          | `amber/src/main/`<br>`scala/org/apache/texera/`<br>`web/ComputingUnitWorker.scala`                                        | A worker node in the computing cluster (not a web server).                                                                       |
+| **ComputingUnitManagingService** | `computing-unit-managing-service/src/main/`<br>`scala/org/apache/texera/`<br>`service/ComputingUnitManagingService.scala` | Manages the lifecycle of different types of computing units and their connections to users’ frontends.                           |
 | **AccessControlService** | `access-control-service/src/main/scala/org/apache/` <br> `texera/service/AccessControlService.scala` | Authorize requests sent to computing unit, currently not needed to run for local development, it is only used in Kubernetes setup |
 
 
@@ -191,8 +191,7 @@ To run each of the above web service, go to the corresponding scala file(i.e. fo
 
 For `TexeraWebApplication`, the following message indicates that it is successfully running:
 ```
-[main] [akka.remote.Remoting] Remoting now listens on addresses:
-org.eclipse.jetty.server.Server: Started
+[org.eclipse.jetty.server.Server] [main] - Started
 ```
 * If IntelliJ displays CreateProcess error=206, the filename or extension is too long : [add the -Didea.dynamic.classpath=true in Help | Edit Custom VM Options and restart the IDE](https://youtrack.jetbrains.com/issue/IDEA-285090)
 
@@ -215,9 +214,15 @@ For `ComputingUnitMaster`, the following prompt indicates that it is successfull
 
 Before you start, make sure the backend services are all running.
 
-### Install Angular CLI
+### Install yarn package manager
+
 ```console
 cd frontend
+npm install yarn
+```
+
+### Install Angular CLI
+```console
 yarn install
 ```
 
@@ -225,8 +230,13 @@ Ignore those warnings (warnings are usually marked in yellow color or start with
 
 ### Launch Frontend in IntelliJ for local development
 
-1. Click on the Green Run button next to the `start` in `frontend/package.json`.
-2. Wait for some time and the server will get started. Open a browser and access `http://localhost:4200`. You should see the Texera UI with a canvas.\
+1. Click on the Green Run button next to the `start` in `frontend/package.json`. If these green run button do not show up in your IDE, you can also open a terminal and execute these inside the `frontend` directory:
+
+```console
+yarn run start
+```
+
+2. Wait for some time and the server will get started. Open a browser and access `http://localhost:4200`. You should see the Texera UI with a canvas.
 
 <img width="1000" alt="image" src="https://github.com/user-attachments/assets/9809ffad-6991-4e9f-855a-a081e7d684d7" />
 
